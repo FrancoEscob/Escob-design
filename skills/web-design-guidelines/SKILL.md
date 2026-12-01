@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: "Static source-code compliance audit for web accessibility, semantic HTML, ARIA, focus-visible rings, form attributes, Intl i18n formatting, image CLS, and React hydration safety. Use only when asked specifically to audit accessibility/ARIA or run a static HTML/React hygiene check. Not for visual design, hierarchy, UX, or copy reviews (use visual-cognitive-load), and never override sentence-case or straight-quote copy rules."
+description: "Static source-code compliance check for semantic HTML, ARIA, focus-visible rings, form attributes, Intl i18n formatting, image CLS, and React hydration safety, without rendering the page. Use when asked for a static HTML/React hygiene check or to review UI code against web interface guidelines. For a WCAG accessibility audit on the rendered page, use accessibility. Not for visual design, hierarchy, UX, or copy reviews (use visual-cognitive-load), and never override sentence-case or straight-quote copy rules."
 metadata:
   author: vercel
   version: "1.1.0"

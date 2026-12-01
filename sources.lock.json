@@ -1,4 +1,11 @@
 {
+  "accessibility": {
+    "repo": "addyosmani/web-quality-skills",
+    "ref": "main",
+    "path": "skills/accessibility",
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "description_override": true
+  },
   "animate": {
     "repo": "emilkowalski/skills",
     "ref": "main",

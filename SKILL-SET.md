@@ -27,5 +27,6 @@ Use the companion skills only where they add specialized craft `visual-cognitive
 **Mobile, Stress Testing & Code Hygiene**
 - `mobile-native`: mobile browser/platform fixes (sticky hover, tap highlight, `100dvh`/`100svh`, `16px` inputs, notch safe areas, `overscroll-behavior`). On app shells, use `overscroll-behavior: none` per `mobile-native`; on scrolling documents, keep native pull-to-refresh.
 - `break-ui`: stress-test a component or screen with realistic worst-case data behind a dev-only `Demo data / Worst case` toggle.
-- `web-design-guidelines`: static code-level accessibility, semantic HTML, ARIA, focus rings, `Intl.*` i18n, and hydration pass (not for visual/UX critique or copy style).
+- `accessibility`: WCAG 2.2 audit on the rendered page (Lighthouse or axe, accessibility tree, keyboard and screen reader), fix, then re-run the same audit.
+- `web-design-guidelines`: quick static code pass for semantic HTML, ARIA, focus rings, `Intl.*` i18n, and hydration, without rendering (not for visual/UX critique or copy style).
 - `vercel-composition-patterns`: React component architecture and composition (compound components, removing boolean-prop sprawl, React 19 APIs).

@@ -24,8 +24,11 @@ Celular y pruebas, también de Emil Kowalski:
 - `mobile-native`: arreglos para que una web se sienta nativa en el celular (hover pegado, `100dvh`, inputs de 16px, muesca).
 - `break-ui`: prueba una pantalla con datos extremos (nombres larguísimos, cero elementos, emoji) y reporta lo que se rompe.
 
+Accesibilidad, de [Addy Osmani](https://github.com/addyosmani/web-quality-skills) (MIT):
+- `accessibility`: auditoría WCAG 2.2 sobre la página funcionando. Corre Lighthouse o axe, revisa cómo la lee un lector de pantalla, la recorre con el teclado, arregla el código y vuelve a medir.
+
 Código, de [Vercel](https://github.com/vercel-labs/agent-skills) (MIT):
-- `web-design-guidelines`: revisa el código por accesibilidad (foco, teclado, ARIA, contraste).
+- `web-design-guidelines`: revisión rápida del código sin abrir la página (HTML semántico, ARIA, anillos de foco, formularios, formato de fechas y números). Para una auditoría de accesibilidad completa, `accessibility`.
 - `vercel-composition-patterns`: componentes React prolijos, sin una prop booleana por cada variante.
 - `vercel-react-view-transitions`: transiciones nativas de React 19 y Next.js con `<ViewTransition>`.
 
@@ -63,7 +66,7 @@ De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo
 
 ## Licencias
 
-- Emil Kowalski y Jam (`openaeo`): MIT, textos en `licenses/`.
+- Emil Kowalski, Addy Osmani (`accessibility`) y Jam (`openaeo`): MIT, textos en `licenses/`.
 - uxKero: `anydesign` es MIT y `optimize-search-answers-agents` es Apache-2.0, textos en `licenses/`.
 - Vercel: MIT, declarada en el encabezado de cada `SKILL.md` (su repo no trae un archivo LICENSE).
 - Benji Taylor (`stageshow`): sin licencia declarada, por eso no se incluye y se baja al instalar.
