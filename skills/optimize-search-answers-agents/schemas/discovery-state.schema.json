@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saga.local/schemas/discovery-state.schema.json",
+  "title": "SAGA discovery state",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "discovery_id",
+    "mode",
+    "presentation_depth",
+    "requested_outputs",
+    "blocks",
+    "facts",
+    "unknowns",
+    "contradictions",
+    "next_questions",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "discovery_id": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]+$"
+    },
+    "mode": {"enum": ["QUICK", "DEEP", "CONTINUOUS"]},
+    "presentation_depth": {
+      "enum": ["GUIDED", "PROFESSIONAL", "SENIOR_TECHNICAL"]
+    },
+    "requested_outputs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "MASTER_BLUEPRINT",
+          "WEB",
+          "SEARCH",
+          "DIRECT_ANSWERS",
+          "AI_REPRESENTATION",
+          "MENTIONS_REPUTATION",
+          "CONTENT",
+          "CONVERSION",
+          "AGENT_ACTIONS",
+          "IMPLEMENTATION",
+          "MEASUREMENT"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "status": {
+            "enum": ["NOT_STARTED", "ACTIVE", "SUFFICIENT", "ASSUMED", "BLOCKED", "OUT_OF_SCOPE"]
+          },
+          "notes": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "value", "status", "source", "sensitivity"],
+        "additionalProperties": false,
+        "properties": {
+          "key": {"type": "string", "minLength": 1},
+          "value": {},
+          "status": {
+            "enum": [
+              "USER_PROVIDED",
+              "OBSERVED",
+              "VERIFIED",
+              "INFERRED",
+              "UNKNOWN",
+              "CONFLICTING",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "source": {"type": ["string", "null"]},
+          "sensitivity": {"enum": ["PUBLIC", "INTERNAL", "PRIVATE", "RESTRICTED"]},
+          "review_at": {"type": ["string", "null"], "format": "date-time"}
+        }
+      }
+    },
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["topic", "versions", "resolution_status"],
+        "properties": {
+          "topic": {"type": "string"},
+          "versions": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+          "resolution_status": {"enum": ["OPEN", "RESOLVED", "DEFERRED"]}
+        }
+      }
+    },
+    "next_questions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 3
+    },
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

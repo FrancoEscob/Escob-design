@@ -40,6 +40,20 @@
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
     "description_override": true
   },
+  "openaeo": {
+    "repo": "wespreadjam/openaeo",
+    "ref": "main",
+    "path": "skills/openaeo",
+    "commit": "c2ceed6613c58da37aea4b5e1e4df97f8fb3d659",
+    "description_override": true
+  },
+  "optimize-search-answers-agents": {
+    "repo": "uxKero/optimize-search-answers-agents",
+    "ref": "main",
+    "path": "skills/optimize-search-answers-agents",
+    "commit": "ccbb9de5f267b3e46bbf2ec94ccc25e51734adef",
+    "description_override": true
+  },
   "remove-animations": {
     "repo": "emilkowalski/skills",
     "ref": "main",

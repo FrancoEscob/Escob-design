@@ -1,0 +1,4 @@
+interface:
+  display_name: "SAGA — Search, Answers & Goals"
+  short_description: "Get found in search, represented accurately by AI, and safe to act on."
+  default_prompt: "Use $optimize-search-answers-agents to run a SAGA discovery for my case and turn it into a clear plan at whatever technical depth I need."

@@ -1,6 +1,6 @@
 # Escob-design
 
-Las skills de diseño de interfaces que uso con agentes de código (Claude Code, Codex, Grok, Gemini/Antigravity). Es la parte de diseño de [Escob-stack](https://github.com/FrancoEscob/Escob-stack), sin lo que es de mi forma de trabajar (PRs, revisiones, navegador).
+Las skills de diseño de interfaces que uso con agentes de código (Claude Code, Codex, Grok, Gemini/Antigravity), más dos para que una web aparezca en buscadores y en las respuestas de las IA. El diseño sale de [Escob-stack](https://github.com/FrancoEscob/Escob-stack), sin lo que es de mi forma de trabajar (PRs, revisiones, navegador).
 
 ## Qué hay
 
@@ -28,6 +28,12 @@ Código, de [Vercel](https://github.com/vercel-labs/agent-skills) (MIT):
 
 Cuál usar en cada caso y cuál gana si dos se contradicen está en [SKILL-SET.md](SKILL-SET.md).
 
+Buscadores e IA (SEO, AEO, GEO):
+- `openaeo`: auditoría de una vez para ver si ChatGPT, Claude, Gemini, Perplexity, Copilot y Google AI recomiendan tu producto frente a la competencia. Arma las preguntas que haría un cliente, puntúa menciones, citas y recomendaciones, encuentra lo que la IA dice mal de vos y ordena qué arreglar. A Claude le pregunta solo (una corrida de `claude -p` por pregunta); en las otras IA pegás las preguntas a mano. Deja todo en una carpeta `aeo/` donde la corras. De [Jam](https://github.com/wespreadjam/openaeo), MIT. Jam vende la versión automática y el reporte cierra con una nota suya marcada como publicidad; si le decís que no te interesa, la saca.
+- `optimize-search-answers-agents` (SAGA): estrategia más amplia para que una persona, marca, negocio local, producto o API aparezca en buscadores, la IA lo describa bien y un agente pueda usarlo. Cubre SEO clásico, datos estructurados, contenido y medición. De [uxKero](https://github.com/uxKero/optimize-search-answers-agents), Apache-2.0.
+
+Las siglas: SEO es aparecer arriba en la lista de resultados de Google. AEO es que la respuesta directa (de una IA o del recuadro de Google) te nombre o te use como fuente. GEO es casi lo mismo que AEO, dicho de las IA que redactan respuestas; mucha gente los usa como sinónimos.
+
 ## Instalar
 
 Hace falta Git y Python 3.
@@ -54,7 +60,8 @@ De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo
 
 ## Licencias
 
-- Emil Kowalski: MIT, texto en `licenses/`.
+- Emil Kowalski y Jam (`openaeo`): MIT, textos en `licenses/`.
+- uxKero (`optimize-search-answers-agents`): Apache-2.0, texto en `licenses/`.
 - Vercel: MIT, declarada en el encabezado de cada `SKILL.md` (su repo no trae un archivo LICENSE).
 - Benji Taylor (`stageshow`): sin licencia declarada, por eso no se incluye y se baja al instalar.
 - `visual-cognitive-load`: propia.

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saga.local/schemas/entity-profile.schema.json",
+  "title": "SAGA entity profile",
+  "type": "object",
+  "required": ["schema_version", "entity", "offer", "surfaces", "intent_families", "target_actions", "desired_outcomes", "privacy_boundaries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "entity": {
+      "type": "object",
+      "required": ["type", "canonical_name", "aliases", "locales", "markets"],
+      "additionalProperties": true,
+      "properties": {
+        "type": {"enum": ["website", "brand", "person", "personal_brand", "creator", "public_figure", "politician", "candidate", "officeholder", "artist", "expert", "executive", "product", "service", "local_business", "talent_agency", "ecommerce", "organization", "public_organization", "software", "saas", "api", "agent"]},
+        "canonical_name": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "locales": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "markets": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "offer": {"type": "object"},
+    "claims": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "surfaces": {"type": "array"},
+    "intent_families": {"type": "array"},
+    "target_actions": {"type": "array"},
+    "desired_outcomes": {"type": "array"},
+    "privacy_boundaries": {"type": "array"}
+  }
+}

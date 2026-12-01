@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saga.local/schemas/claim-ledger.schema.json",
+  "title": "SAGA claim ledger",
+  "description": "What the entity asserts, how well it is supported, and who owns the review.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["claim_id", "claim", "status", "evidence", "owner", "review_at"],
+    "additionalProperties": true,
+    "properties": {
+      "claim_id": {"type": "string", "pattern": "^CLAIM-[A-Z0-9-]+$"},
+      "claim": {"type": "string", "minLength": 1},
+      "status": {
+        "enum": ["KNOWN", "SELF_ASSERTED", "UNVERIFIED", "UNKNOWN", "CONFLICTING", "RETIRED"],
+        "description": "KNOWN requires at least one evidence item. SELF_ASSERTED means the entity states it but no independent or primary source confirms it yet."
+      },
+      "needs": {
+        "type": "array",
+        "items": {
+          "enum": ["PRIMARY_EVIDENCE", "INDEPENDENT_EVIDENCE", "MEASUREMENT_EVIDENCE", "OWNER_CONFIRMATION", "LEGAL_REVIEW"]
+        },
+        "uniqueItems": true,
+        "description": "What would move this claim to KNOWN. Required when status is not KNOWN."
+      },
+      "evidence": {"type": "array", "items": {"type": "string"}},
+      "owner": {"type": "string", "minLength": 1},
+      "review_at": {"type": "string", "format": "date"},
+      "publishable": {
+        "type": "boolean",
+        "description": "False when the claim is true but must not be published (privacy, consent, or legal boundary)."
+      }
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"status": {"const": "KNOWN"}}, "required": ["status"]},
+        "then": {"properties": {"evidence": {"minItems": 1}}}
+      },
+      {
+        "if": {
+          "properties": {"status": {"enum": ["SELF_ASSERTED", "UNVERIFIED", "UNKNOWN", "CONFLICTING"]}},
+          "required": ["status"]
+        },
+        "then": {"required": ["needs"], "properties": {"needs": {"minItems": 1}}}
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saga.local/schemas/finding.schema.json",
+  "title": "SAGA finding",
+  "description": "One problem, one mechanism. A finding that bundles two causes cannot be prioritized or verified.",
+  "type": "object",
+  "required": [
+    "id",
+    "layer",
+    "stage",
+    "status",
+    "observation",
+    "evidence",
+    "business_relevance",
+    "recommendation",
+    "expected_mechanism",
+    "evidence_grade",
+    "maturity",
+    "confidence",
+    "effort",
+    "risk",
+    "dependencies",
+    "validation",
+    "rollback"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "id": {"type": "string", "pattern": "^(SEO|AEO|GEO|AGO|OUTCOME)-[A-Z0-9-]+$"},
+    "layer": {"enum": ["SEO", "AEO", "GEO", "AGO", "OUTCOME"]},
+    "stage": {
+      "enum": [
+        "available",
+        "accessible",
+        "retrieved",
+        "extracted",
+        "synthesized",
+        "evaluated",
+        "selected",
+        "acted",
+        "confirmed",
+        "recovered",
+        "achieved"
+      ],
+      "description": "The earliest causal stage where the chain breaks, not where the symptom was noticed. Closed vocabulary so findings stay comparable across runs and entities."
+    },
+    "status": {
+      "enum": ["OBSERVED", "USER_PROVIDED", "INFERRED", "UNKNOWN", "NOT_TESTED"],
+      "description": "NOT_TESTED is a valid, expected result when the host had no way to check. Never relabel it as INFERRED to look more complete."
+    },
+    "observation": {"type": "string", "minLength": 1},
+    "evidence": {
+      "type": "array",
+      "description": "Required non-empty when status is OBSERVED. Empty is correct for INFERRED, UNKNOWN, and NOT_TESTED."
+    },
+    "business_relevance": {"type": "string", "minLength": 1},
+    "recommendation": {"type": "string", "minLength": 1},
+    "expected_mechanism": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Why the change should produce the effect. If this cannot be stated plainly, the recommendation is a guess."
+    },
+    "evidence_grade": {
+      "enum": ["OFFICIAL", "PEER_REVIEWED", "PREPRINT", "OBSERVATIONAL", "VENDOR", "EXPERT", "HYPOTHESIS"]
+    },
+    "maturity": {
+      "enum": ["STABLE", "PRODUCTION_LIMITED", "PREVIEW", "EXPERIMENTAL", "RESEARCH", "DEPRECATED", "DISPUTED"]
+    },
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "effort": {"enum": ["low", "medium", "high"]},
+    "risk": {"enum": ["low", "medium", "high", "critical"]},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "validation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The specific check that proves the change worked. Not 'monitor results'."
+    },
+    "rollback": {"type": ["string", "null"]},
+    "lab_issue_id": {
+      "type": ["string", "null"],
+      "description": "Set only when auditing a SAGA Lab fixture."
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "OBSERVED"}}, "required": ["status"]},
+      "then": {"properties": {"evidence": {"minItems": 1}}}
+    }
+  ]
+}

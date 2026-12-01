@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saga.local/schemas/evidence-ledger.schema.json",
+  "title": "SAGA evidence ledger",
+  "description": "Dated, re-checkable sources behind every volatile rule or external claim.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "claim_id",
+      "claim",
+      "scope",
+      "source_url",
+      "source_type",
+      "published_or_updated",
+      "verified_at",
+      "evidence_grade",
+      "maturity",
+      "status",
+      "next_review_at"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "claim_id": {"type": "string", "minLength": 1},
+      "claim": {"type": "string", "minLength": 1},
+      "scope": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Exactly where the claim holds. A rule verified for one engine, locale, or plan does not generalize."
+      },
+      "source_url": {"type": ["string", "null"], "format": "uri"},
+      "source_type": {"type": "string", "minLength": 1},
+      "published_or_updated": {"type": ["string", "null"], "format": "date"},
+      "verified_at": {"type": "string", "format": "date"},
+      "evidence_grade": {
+        "enum": ["OFFICIAL", "PEER_REVIEWED", "PREPRINT", "OBSERVATIONAL", "VENDOR", "EXPERT", "HYPOTHESIS"]
+      },
+      "maturity": {
+        "enum": ["STABLE", "PRODUCTION_LIMITED", "PREVIEW", "EXPERIMENTAL", "RESEARCH", "DEPRECATED", "DISPUTED"]
+      },
+      "status": {"enum": ["active", "experimental", "disputed", "deprecated", "superseded"]},
+      "next_review_at": {"type": "string", "format": "date"},
+      "superseded_by": {"type": ["string", "null"]}
+    }
+  }
+}

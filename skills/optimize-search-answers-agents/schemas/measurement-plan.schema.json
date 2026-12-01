@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saga.local/schemas/measurement-plan.schema.json",
+  "title": "SAGA measurement plan",
+  "description": "How a change will be observed. Every metric carries its own denominator so no rate can be reported without one.",
+  "type": "object",
+  "required": ["hypotheses", "units", "primary_metrics", "guardrails", "baseline", "analysis_plan"],
+  "additionalProperties": true,
+  "properties": {
+    "hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1},
+      "description": "Stated as a mechanism, not as a promise. 'X should improve Y because Z', never 'X will rank'."
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1},
+      "description": "The unit of observation, including every dimension that can move the result (engine, locale, account state, time)."
+    },
+    "primary_metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "numerator", "denominator", "source"],
+        "additionalProperties": true,
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "numerator": {"type": "string", "minLength": 1},
+          "denominator": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "layer": {"enum": ["SEO", "AEO", "GEO", "AGO", "OUTCOME"]},
+          "available": {
+            "type": "boolean",
+            "description": "False when the data source is not currently accessible. An unavailable metric stays in the plan and is reported as NOT_TESTED."
+          }
+        }
+      }
+    },
+    "guardrails": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1},
+      "description": "What must not get worse, including safety and privacy counters that should stay at zero."
+    },
+    "baseline": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What was actually observed before the change, with dates, and what was unavailable."
+    },
+    "analysis_plan": {"type": "string", "minLength": 1},
+    "stopping_rule": {"type": ["string", "null"]}
+  }
+}

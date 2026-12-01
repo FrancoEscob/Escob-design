@@ -80,5 +80,19 @@
     "license": "sin licencia declarada",
     "description": "Mockups and faux product UI (maqueta, captura falsa del producto, demo animada con cursor): a still illustration or an animated cursor walkthrough of app windows, dashboards, phones or terminals for marketing pages, feature cards or docs heroes. Not for real working app screens or full landing-page layout (use visual-cognitive-load).",
     "redistribuir": false
+  },
+  "openaeo": {
+    "repo": "wespreadjam/openaeo",
+    "ref": "main",
+    "path": "skills/openaeo",
+    "license": "MIT",
+    "description": "One-time AEO/GEO audit of a product or service against its competitors: builds the questions buyers ask AI, collects answers from Claude (automatic) and ChatGPT, Gemini, Perplexity, Google AI Mode and Copilot (pasted by hand), scores mentions vs citations vs recommendations, finds wrong facts and why competitors get picked, checks the site and ranks the fixes. Use when asked whether or how AI recommends a brand, why AI picks competitors, or to run an AEO/GEO audit. For broader SEO, findability strategy, a person or local business, or agent-readiness, use optimize-search-answers-agents."
+  },
+  "optimize-search-answers-agents": {
+    "repo": "uxKero/optimize-search-answers-agents",
+    "ref": "main",
+    "path": "skills/optimize-search-answers-agents",
+    "license": "Apache-2.0",
+    "description": "SAGA: make an entity (person, brand, website, product, local business, organization, software, API or agent) findable in search, described accurately by AI, easy to evaluate and safe for people or agents to act on. Covers SEO, AEO, GEO and agent-readiness: discovery interviews, presence audits, content and answer architecture, structured data, implementation and measurement. Use for SEO or findability strategy and implementation. For a scored audit of how AI engines recommend a product against its competitors, use openaeo."
   }
 }
