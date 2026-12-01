@@ -6,6 +6,12 @@
     "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
     "description_override": true
   },
+  "anydesign": {
+    "repo": "uxKero/anydesign",
+    "ref": "main",
+    "path": ".",
+    "commit": "d81bd8957a21c2d7fba8d2a8f4f60050d09368b5"
+  },
   "break-ui": {
     "repo": "emilkowalski/skills",
     "ref": "main",

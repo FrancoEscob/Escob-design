@@ -94,5 +94,14 @@
     "path": "skills/optimize-search-answers-agents",
     "license": "Apache-2.0",
     "description": "SAGA: make an entity (person, brand, website, product, local business, organization, software, API or agent) findable in search, described accurately by AI, easy to evaluate and safe for people or agents to act on. Covers SEO, AEO, GEO and agent-readiness: discovery interviews, presence audits, content and answer architecture, structured data, implementation and measurement. Use for SEO or findability strategy and implementation. For a scored audit of how AI engines recommend a product against its competitors, use openaeo."
+  },
+  "anydesign": {
+    "repo": "uxKero/anydesign",
+    "ref": "main",
+    "path": ".",
+    "license": "MIT",
+    "excluir": [
+      "examples"
+    ]
   }
 }

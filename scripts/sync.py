@@ -53,7 +53,7 @@ try:
             entry = {"repo": src["repo"], "ref": src["ref"], "path": src["path"], "commit": commit}
         if dest.exists():
             shutil.rmtree(dest)
-        shutil.copytree(origin, dest, ignore=shutil.ignore_patterns(".git", "*.zip", "node_modules"))
+        shutil.copytree(origin, dest, ignore=shutil.ignore_patterns(".git", ".github", "*.zip", "node_modules", *src.get("excluir", [])))
         if src.get("description"):
             # Solo cambia cuándo se activa: el cuerpo sigue llegando de la fuente.
             skill_md = dest / "SKILL.md"

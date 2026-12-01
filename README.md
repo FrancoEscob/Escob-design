@@ -7,6 +7,9 @@ Las skills de diseño de interfaces que uso con agentes de código (Claude Code,
 La principal:
 - `visual-cognitive-load`: diseñar, rediseñar, pulir y auditar pantallas para que se entiendan de un vistazo. Trae contrato de pantalla, pruebas por fila y una sonda que mide contraste, áreas táctiles y desbordes. Propia ([repo](https://github.com/FrancoEscob/visual-cognitive-load)).
 
+Copiar un diseño que ya existe:
+- `anydesign`: toma una captura, una web o un archivo de Figma y escribe un `design.md` con los tokens (colores, tipografía, espaciados), los componentes y notas para reconstruirlo tal cual. También copia un solo elemento (una barra de navegación, una tarjeta). De [uxKero](https://github.com/uxKero/anydesign), MIT. Sus scripts son opcionales; algunos piden paquetes de Python (Playwright para capturar webs, Pillow para sacar colores de una imagen), listados en `skills/anydesign/requirements.txt`.
+
 Maquetas para mostrar:
 - `stageshow`: interfaces falsas que parecen reales, con datos inventados y cursor animado, para landings o documentación. De [Benji Taylor](https://github.com/benjitaylor/skills). Su repo no declara licencia, así que no viene acá: el instalador la baja de su fuente.
 
@@ -56,12 +59,12 @@ python3 scripts/sync.py            # trae todas desde su fuente
 python3 scripts/sync.py animate    # o solo algunas
 ```
 
-De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo en `sources.lock.json`. En algunas cambié solo la descripción (el texto que el agente lee para decidir cuándo usarla), para que no se pisen entre sí. El resto llega igual que en la fuente.
+De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo en `sources.lock.json`. En algunas cambié solo la descripción (el texto que el agente lee para decidir cuándo usarla), para que no se pisen entre sí. El resto llega igual que en la fuente. Con `"excluir"` en `sources.json` se deja afuera lo que la skill no usa: de `anydesign` no se trae la carpeta `examples/` (2,7 MB de imágenes de muestra).
 
 ## Licencias
 
 - Emil Kowalski y Jam (`openaeo`): MIT, textos en `licenses/`.
-- uxKero (`optimize-search-answers-agents`): Apache-2.0, texto en `licenses/`.
+- uxKero: `anydesign` es MIT y `optimize-search-answers-agents` es Apache-2.0, textos en `licenses/`.
 - Vercel: MIT, declarada en el encabezado de cada `SKILL.md` (su repo no trae un archivo LICENSE).
 - Benji Taylor (`stageshow`): sin licencia declarada, por eso no se incluye y se baja al instalar.
 - `visual-cognitive-load`: propia.

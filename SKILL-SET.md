@@ -10,6 +10,9 @@ Use the companion skills only where they add specialized craft `visual-cognitive
 - `visual-cognitive-load` (Mode 5, `references/ui-copy-unslop.md`): interface copy, labels, empty states, alerts, microcopy, and landing-page copy.
 - `unslop`: standalone long-form writing outside screens (PRs, docs, posts, client messages). Not part of this repo; it lives in [Escob-stack](https://github.com/FrancoEscob/Escob-stack).
 
+**Copying an Existing Design**
+- `anydesign`: extract a screenshot, website or Figma file into a `design.md` (tokens, components, rebuild notes), or copy one element. Use it to document or replicate what exists; then design or redesign with `visual-cognitive-load`.
+
 **Faux Product Illustrations & Demos**
 - `stageshow`: miniature faux product UI (stills, bento tiles, animated cursor walkthroughs) for marketing pages, feature cards, or docs heroes — not real app screens.
 
