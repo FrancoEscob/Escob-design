@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+__pycache__/
+
+# Sin licencia para redistribuir: instalar.py la baja de su fuente (sources.json, "redistribuir": false)
+skills/stageshow/

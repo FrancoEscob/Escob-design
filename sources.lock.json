@@ -1,0 +1,83 @@
+{
+  "animate": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/animate",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
+  },
+  "break-ui": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/break-ui",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
+  },
+  "choreograph": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/choreograph",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
+  },
+  "emil-design-eng": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/emil-design-eng",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
+  },
+  "gestures": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/gestures",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+  },
+  "mobile-native": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/mobile-native",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
+  },
+  "remove-animations": {
+    "repo": "emilkowalski/skills",
+    "ref": "main",
+    "path": "skills/remove-animations",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "description_override": true
+  },
+  "stageshow": {
+    "repo": "benjitaylor/skills",
+    "ref": "main",
+    "path": "stageshow",
+    "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
+    "description_override": true
+  },
+  "vercel-composition-patterns": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path": "skills/composition-patterns",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+  },
+  "vercel-react-view-transitions": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path": "skills/react-view-transitions",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "description_override": true
+  },
+  "visual-cognitive-load": {
+    "repo": "FrancoEscob/visual-cognitive-load",
+    "ref": "main",
+    "path": "skill/visual-cognitive-load",
+    "commit": "b7653e6947fc2d2c819666ed77d63d8281383deb"
+  },
+  "web-design-guidelines": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "main",
+    "path": "skills/web-design-guidelines",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "description_override": true
+  }
+}
