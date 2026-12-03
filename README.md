@@ -1,6 +1,6 @@
 # Escob-design
 
-Las skills de diseño de interfaces que uso con agentes de código (Claude Code, Codex, Grok, Gemini/Antigravity), más dos para que una web aparezca en buscadores y en las respuestas de las IA. El diseño sale de [Escob-stack](https://github.com/FrancoEscob/Escob-stack), sin lo que es de mi forma de trabajar (PRs, revisiones, navegador).
+Skills de diseño de interfaces para agentes de código (Claude Code, Codex, Grok, Gemini/Antigravity), más dos para que una web aparezca en buscadores y en las respuestas de las IA.
 
 ## Qué hay
 
@@ -70,4 +70,4 @@ De dónde sale cada una está en `sources.json`, y el commit exacto que se trajo
 - uxKero: `anydesign` es MIT y `optimize-search-answers-agents` es Apache-2.0, textos en `licenses/`.
 - Vercel: MIT, declarada en el encabezado de cada `SKILL.md` (su repo no trae un archivo LICENSE).
 - Benji Taylor (`stageshow`): sin licencia declarada, por eso no se incluye y se baja al instalar.
-- `visual-cognitive-load`: propia.
+- `visual-cognitive-load`: MIT.

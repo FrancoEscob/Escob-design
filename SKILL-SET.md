@@ -2,13 +2,12 @@
 
 Start with `visual-cognitive-load`: it is the primary framework for screen design, redesign, hierarchy, data visualization, screen copy, and verification (Screen Contract, Contract Tests, DOM probe).
 
-Use the companion skills only where they add specialized craft `visual-cognitive-load` does not cover. **Precedence:** if a companion conflicts with `visual-cognitive-load` or `unslop` (for example, `web-design-guidelines` suggesting Title Case or curly quotes, or a motion skill animating a high-frequency surface), `visual-cognitive-load` and `unslop` win.
+Use the companion skills only where they add specialized craft `visual-cognitive-load` does not cover. **Precedence:** if a companion conflicts with `visual-cognitive-load` (for example, `web-design-guidelines` suggesting Title Case or curly quotes, or a motion skill animating a high-frequency surface), `visual-cognitive-load` wins.
 
 ## Routing by Job
 
 **Copy**
 - `visual-cognitive-load` (Mode 5, `references/ui-copy-unslop.md`): interface copy, labels, empty states, alerts, microcopy, and landing-page copy.
-- `unslop`: standalone long-form writing outside screens (PRs, docs, posts, client messages). Not part of this repo; it lives in [Escob-stack](https://github.com/FrancoEscob/Escob-stack).
 
 **Copying an Existing Design**
 - `anydesign`: extract a screenshot, website or Figma file into a `design.md` (tokens, components, rebuild notes), or copy one element. Use it to document or replicate what exists; then design or redesign with `visual-cognitive-load`.
